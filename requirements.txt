@@ -1,0 +1,9 @@
+gamedatacrunch==0.0.3
+mediapy
+numpy
+pandas
+Pillow
+torch
+torchvision
+transformers
+webdataset
