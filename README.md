@@ -20,6 +20,10 @@ Pre-trained models are available at [HuggingFace][hugging-face-models], respecti
 
 Larger models are available by changing a keyword in their name: `large` (1.2 GB) instead of `base` (400 MB).
 
+Image features are extracted from the last hidden state of BEiT, without its prediction head, and are L2-normalized for cosine similarity.
+Three pooling styles are available: `cls` (the [CLS] token), `mean` (the mean of patch tokens, as in BEiT's classification head), and `complex` (the concatenation of both, as with DINO).
+The matching notebook compares the three checkpoints above across these pooling styles.
+
 NB: [Table 9][ms-beit-table9] shows that BEiT performs worse than DINO in terms of linear probing on ImageNet-1k.
 However, keep in mind that DINO [concatenates features][DINO-feature-extraction] of intermediate layers!
 
@@ -29,12 +33,16 @@ Data consists of **vertical** Steam banners (300x450 resolution), resized to 256
 
 This is performed with [`rom1504/img2dataset`][img2dataset-github].
 
+The matching notebook resizes banners to 224x224, the input resolution of BEiT, keeping the full banner content instead of center-cropping.
+
 ## Usage
+
+To run the matching notebook locally, install the dependencies with `pip install -r requirements.txt`.
 
 - To download image data, run [`download_steam_webdataset.ipynb`][download_steam_webdataset-notebook].
 [![Open In Colab][colab-badge]][download_steam_webdataset-notebook]
 
-Alternatively, you can find the data as `v0.1` in the ["Releases" section][github-releases] of this repository.
+Alternatively, you can find the data as `v0.1-data` in the ["Releases" section][github-releases] of [`steam-BiT`][banner-repository-BiT].
 
 - To match images, run [`match_steam_banners_with_BEiT.ipynb`][match_steam_banners_with_BEiT-notebook].
 [![Open In Colab][colab-badge]][match_steam_banners_with_BEiT-notebook]
