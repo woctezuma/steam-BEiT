@@ -1,0 +1,32 @@
+name: Validate notebook
+
+on: [push, pull_request]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.10"
+    - name: Validate notebook
+      run: |
+        python - <<'PYEOF'
+        import json
+
+        with open('match_steam_banners_with_BEiT.ipynb') as f:
+            nb = json.load(f)
+
+        num_code_cells = 0
+        for i, cell in enumerate(nb['cells']):
+            if cell['cell_type'] != 'code':
+                continue
+            num_code_cells += 1
+            src = ''.join(cell['source'])
+            lines = [line for line in src.splitlines() if not line.startswith(('%', '!'))]
+            compile('\n'.join(lines), f'cell {i}', 'exec')
+
+        print(f'OK: {len(nb["cells"])} cells, {num_code_cells} code cells compile')
+        PYEOF
